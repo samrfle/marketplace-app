@@ -1,0 +1,153 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEAM LNX Marketplace</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <div class="header">
+            <h1>🔥 TEAM LNX</h1>
+            <div class="user-balance">
+                <i class="fas fa-coins"></i>
+                <span id="balance">0</span>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav">
+            <button class="nav-btn active" onclick="showPage('marketplace')">
+                <i class="fas fa-store"></i>
+                <span>Market</span>
+            </button>
+            <button class="nav-btn" onclick="showPage('sell')">
+                <i class="fas fa-plus-circle"></i>
+                <span>Sell</span>
+            </button>
+            <button class="nav-btn" onclick="showPage('profile')">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </button>
+            <button class="nav-btn" onclick="showPage('orders')">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Orders</span>
+            </button>
+        </div>
+
+        <!-- Marketplace Page -->
+        <div id="marketplace" class="page active">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search services..." oninput="searchServices(this.value)">
+            </div>
+            
+            <div class="categories">
+                <button class="category active" onclick="filterCategory('all')">All</button>
+                <button class="category" onclick="filterCategory('social')">📱 Social</button>
+                <button class="category" onclick="filterCategory('design')">🎨 Design</button>
+                <button class="category" onclick="filterCategory('coding')">💻 Coding</button>
+                <button class="category" onclick="filterCategory('marketing')">📈 Marketing</button>
+                <button class="category" onclick="filterCategory('other')">✨ Other</button>
+            </div>
+
+            <div id="servicesList" class="services-list"></div>
+        </div>
+
+        <!-- Sell Page -->
+        <div id="sell" class="page">
+            <h2>List Your Service</h2>
+            <form id="sellForm" onsubmit="event.preventDefault(); addService();">
+                <div class="form-group">
+                    <label>Title *</label>
+                    <input type="text" id="title" placeholder="e.g., 1000 Instagram Followers" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="category" required>
+                        <option value="social">📱 Social Media</option>
+                        <option value="design">🎨 Graphic Design</option>
+                        <option value="coding">💻 Coding/Dev</option>
+                        <option value="marketing">📈 Marketing</option>
+                        <option value="other">✨ Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Description *</label>
+                    <textarea id="description" rows="4" placeholder="Describe your service..." required></textarea>
+                </div>
+
+                <div class="row">
+                    <div class="form-group half">
+                        <label>Price (₹) *</label>
+                        <input type="number" id="price" placeholder="100" required>
+                    </div>
+                    <div class="form-group half">
+                        <label>Delivery Time *</label>
+                        <input type="text" id="delivery" placeholder="2 days" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Publish Service</button>
+            </form>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile" class="page">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h2 id="profileName"></h2>
+                <p class="username" id="profileUsername"></p>
+                <div class="rating">
+                    <span id="profileRating">0.0</span> ⭐
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-box"></i>
+                    <span class="stat-value" id="profileServices">0</span>
+                    <span>Services</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="stat-value" id="profileSales">0</span>
+                    <span>Sales</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-coins"></i>
+                    <span class="stat-value" id="profileBalance">0</span>
+                    <span>Balance</span>
+                </div>
+            </div>
+
+            <div class="my-services">
+                <h3>My Services</h3>
+                <div id="myServicesList"></div>
+            </div>
+        </div>
+
+        <!-- Orders Page -->
+        <div id="orders" class="page">
+            <h2>My Orders</h2>
+            <div class="order-tabs">
+                <button class="order-tab active" onclick="filterOrders('all')">All</button>
+                <button class="order-tab" onclick="filterOrders('pending')">Pending</button>
+                <button class="order-tab" onclick="filterOrders('completed')">Completed</button>
+            </div>
+            <div id="ordersList"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
